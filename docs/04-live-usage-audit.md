@@ -7,8 +7,8 @@ Supabase CLI·PostgREST·Management API·로컬 레포 정적 분석으로 확�
 | 프로젝트 | ref | 리전 | 생성일 | 실사용 증거 | 판정 |
 | --- | --- | --- | --- | --- | --- |
 | `madstamp` | `tgjhecbarvwqmjkuatqu` | Mumbai | 2026-01-26 | 아래 "실사용자" 참조 | ✅ 유일한 실사용 프로젝트 |
-| `madstamp-review-resolution` | `wjjcanygoteeiybmmscf` | 서울 | 2026-08-11 | 코드 참조 0, Edge Function 0, PostgREST 노출 테이블 0 | ❌ 빈 껍데기 |
-| `admin-account-state` | `trdyzgdafjrtdrxedxvo` | 서울 | 2026-10-09 | 동일 | ❌ 빈 껍데기 |
+| `madstamp-review-resolution` | `wjjcanygoteeiybmmscf` | 서울 | 2026-08-11 | 코드 참조 0, Edge Function 0, PostgREST 노출 0, **DB 유저 테이블 0개**(auth/realtime/storage/vault 시스템 스키마만) | ✅ 삭제 가능 — 완전히 빈 프로젝트 |
+| `admin-account-state` | `trdyzgdafjrtdrxedxvo` | 서울 | 2026-10-09 | 코드 참조 0, Edge Function 0. **단, public 테이블 2개 + 실데이터 존재**: `admin_account_state` 13행(계정 2SV·복구 이메일/전화 메타데이터), `admin_org_setting` 3행 | ⚠️ **삭제 금지 — 실데이터 있음.** 용도 확인 후 유지 또는 madstamp 프로젝트로 이전 검토 |
 
 `madstamp-review-resolution` 이름은 `ops/slack-bot/src/review-resolution.js`의
 `workspace_id` 문자열과 우연히 같지만, 해당 코드는 Supabase가 아니라 Slack 액션
@@ -31,7 +31,8 @@ Supabase CLI·PostgREST·Management API·로컬 레포 정적 분석으로 확�
 | `commerce-channel-probe` | ACTIVE v2 | true |
 | `commerce-catalog` | ACTIVE v2 | true |
 
-소스는 로컬 레포에 없음 — 배포 주체/소스 위치 미확인 (별도 추적 필요).
+소스는 로컬 레포에 없어 `supabase functions download --use-api`로 복구 —
+[`edge-functions/`](../edge-functions/)에 보관 (2026-12-10).
 
 ## API 키 상태
 
@@ -52,16 +53,19 @@ Supabase CLI·PostgREST·Management API·로컬 레포 정적 분석으로 확�
 | Realtime | ❌ | `.channel(` 사용 0건 |
 | pgvector / pg_cron / pgmq | ❌ | 사용 증거 없음 |
 
-## 비용 영향 (Pro 조직, 추정)
+## 비용 영향 (Pro 조직)
 
 - Pro $25/월 + Micro 컴퓨트 크레딧 $10 = `madstamp` 1개 커버
-- 유휴 2개 각각 ~$10/월 → **합계 ~$45/월**
-- 유휴 프로젝트 pause 시 컴퓨트 요금 0 → **$25/월로 절감**
-- CLI에 `projects pause` 없음 — Dashboard 수동 pause 또는 Management API `POST /v1/projects/{ref}/pause` 필요
+- 프로젝트당 ~$10/월 → 현재 추정 **~$45/월**
+- **Pro 조직은 유료 프로젝트 pause 불가** — Management API 실측 400:
+  "Projects on a paid plan cannot be paused. Downgrade the organization to
+  the Free Plan first." Free 플랜으로 내리면 유휴 프로젝트는 1주 비활성 후 자동 pause되지만,
+  `admin-account-state`는 실데이터가 있어 downgrade 자체가 위험
+- 따라서 절감 방법은 프로젝트 **Delete뿐** (복구 불가)
 
 ## 권고 조치 (승인 대기)
 
-1. 유휴 2개 프로젝트: Dashboard에서 **Pause** (복구 가능, 데이터 보존) — 즉시 ~$20/월 절감
-2. 30일 이상 참조 없음을 재확인 후 **Delete** 검토 (복구 불가)
+1. `madstamp-review-resolution` (`wjjcan…`): 유저 테이블 0 확인됨 → **Delete 승인 대기**. 즉시 ~$10/월 절감
+2. `admin-account-state` (`trdyzg…`): `admin_account_state` 13행 + `admin_org_setting` 3행 실데이터 존재 → **유지**. madstamp 프로젝트로 스키마 이전 후 delete는 별도 검토
 3. 신규 Supabase 작업은 `madstamp` 프로젝트 안의 스키마로 통합 — 프로젝트 수를 늘리지 않는다
 4. `madstamp-review-resolution` 용도가 정말 필요해지면 그때 프로젝트를 새로 만들거나 기존 프로젝트에 스키마 추가
