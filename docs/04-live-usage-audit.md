@@ -8,7 +8,7 @@ Supabase CLI·PostgREST·Management API·로컬 레포 정적 분석으로 확�
 | --- | --- | --- | --- | --- | --- |
 | `madstamp` | `tgjhecbarvwqmjkuatqu` | Mumbai | 2026-01-26 | 아래 "실사용자" 참조 | ✅ 유일한 실사용 프로젝트 |
 | `madstamp-review-resolution` | `wjjcanygoteeiybmmscf` | 서울 | 2026-08-11 | 코드 참조 0, Edge Function 0, PostgREST 노출 0, **DB 유저 테이블 0개** | 🗑️ **삭제 완료 (2026-12-10, 사용자 승인)** — Management API DELETE 200 확인 |
-| `admin-account-state` | `trdyzgdafjrtdrxedxvo` | 서울 | 2026-10-09 | 코드 참조 0, Edge Function 0. **단, 실데이터 존재**: `admin_account_state` 13행, `admin_org_setting` 3행, `admin_summary` 뷰 | ✅ **madstamp로 이전 완료 (2026-12-10)** — `admin_state` 비노출 스키마, 행 수·뷰 요약값 일치 확인. 원본 프로젝트는 삭제 승인 대기 |
+| `admin-account-state` | `trdyzgdafjrtdrxedxvo` | 서울 | 2026-10-09 | 코드 참조 0. 실데이터는 madstamp로 이전 완료 | 🗑️ **삭제 완료 (2026-12-10, 사용자 승인)** — 데이터는 `madstamp.admin_state`에 보존 |
 
 `madstamp-review-resolution` 이름은 `ops/slack-bot/src/review-resolution.js`의
 `workspace_id` 문자열과 우연히 같지만, 해당 코드는 Supabase가 아니라 Slack 액션
@@ -53,18 +53,14 @@ Supabase CLI·PostgREST·Management API·로컬 레포 정적 분석으로 확�
 | Realtime | ❌ | `.channel(` 사용 0건 |
 | pgvector / pg_cron / pgmq | ❌ | 사용 증거 없음 |
 
-## 비용 영향 (Pro 조직)
+## 비용 영향 (Pro 조직) — 최종
 
 - Pro $25/월 + Micro 컴퓨트 크레딧 $10 = `madstamp` 1개 커버
-- 프로젝트당 ~$10/월 → 현재 추정 **~$45/월**
-- **Pro 조직은 유료 프로젝트 pause 불가** — Management API 실측 400:
-  "Projects on a paid plan cannot be paused. Downgrade the organization to
-  the Free Plan first." Free 플랜으로 내리면 유휴 프로젝트는 1주 비활성 후 자동 pause되지만,
-  `admin-account-state`는 실데이터가 있어 downgrade 자체가 위험
-- 따라서 절감 방법은 프로젝트 **Delete뿐** (복구 불가)
+- ~~3개 프로젝트 ~$45/월~~ → **프로젝트 1개만 남아 $25/월** (2026-12-10 정리 완료)
+- 월 **$20 절감** 달성. Pro 조직은 유료 프로젝트 pause 불가이므로 delete가 유일한 절감 수단이었음
 
 ## 권고 조치 (진행 상태)
 
 1. ~~`madstamp-review-resolution`~~ → **삭제 완료 2026-12-10** — 월 ~$10 절감, 잔여 프로젝트 2개
-2. ~~`admin-account-state` 데이터 이전~~ → **완료 2026-12-10**: `madstamp.admin_state` 스키마(비노출, 권한 회수)에 테이블 2개+뷰 이전, 13+3행 및 `admin_summary` 값 소스와 일치 확인. DDL은 `migrations/2026-12-10-admin-state-to-madstamp.sql`. **원본 프로젝트 삭제는 사용자 승인 대기** — 삭제 시 추가 ~$10/월 절감
+2. ~~`admin-account-state` 데이터 이전 + 원본 삭제~~ → **완료 2026-12-10**: `madstamp.admin_state` 비노출 스키마에 이전·검증 후 원본 프로젝트 삭제. DDL은 `migrations/2026-12-10-admin-state-to-madstamp.sql`
 3. 신규 Supabase 작업은 `madstamp` 프로젝트 안의 스키마로 통합 — 프로젝트 수를 늘리지 않는다
