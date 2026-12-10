@@ -1,4 +1,4 @@
-# 07 — Agent Tool Authority Map (2026-12-11, final: 34 categories)
+# 07 — Agent Tool Authority Map (2026-12-11, final: 40 categories)
 
 도구 카테고리별 최고 권위자·실전 한계·챔피언 프롬프트·공식 용어 정리.
 공식 용어는 각 벤더 공식 문서 기준(2026-12). 구식/내부 용어는 분리 표기.
@@ -43,6 +43,12 @@
 | **Canva AI** | Perkins·Obrecht·Adams 창업 3인 | Cora 에이전트(캠페인·덱·사이트 통째 생성), 250M 유저 | Brand Kit+Voice 지정 + 200단어 제한 |
 | **Apple Intelligence** | Craig Federighi + Federico Viticci | Writing Tools, Use Model 4백엔드, Describe a Shortcut | "Describe a change" + 제약 조항("not stated") |
 | **Factory Droid** | Matan Grinberg·Eno Reyes + Oliver Zhang | Missions(orchestrator+validation contract+validators), Wipro 2-3개월 리프레시 | `droid exec --auto` + `--mission` + spec mode |
+| **Cline** | Saoud Rizwan + Nick Baumann | 72k★·11M 개발자, Plan/Act+Checkpoints+워크플로 | Memory Bank + rules(상시)/workflows(온디맨드) 분리 |
+| **Kiro** | Deepak Singh·Nikhil Swaminathan(AWS) | spec→requirements(EARS)→design→tasks, powers, hooks | EARS 표기법 + steering 3파일 + TDD hook |
+| **Trae** | ByteDance 팀(비공개 리더) | 6M 유저, SWE-bench #1 주장, SOLO Agent/Trae Work | rules 베스트프랙티스 + spec/plan 산출물 |
+| **Amp** | Quinn Slack·Beyang Liu(Amp Inc.) | "push to main, no PR", orbs as evals, 프로덕션 로그 읽는 에이전트 | `"do X"` + `/handoff` + "irrefutable proof" |
+| **Junie** | JetBrains 팀(Zakonov·Savenkov·Arhipov) | SWE-Rebench #1 주장, ≥100태스크 TeamCity 병렬 평가 | Guidelines(AGENTS.md) + Brave 모드 + Eco Mode |
+| **Goose** | Bradley Axen + Angie Jones·Rizèl Scarlett | AAIF/Linux Foundation 산하, MCP 레퍼런스 구현 | .goosehints + recipes YAML + sub_recipes |
 
 ## 2. 공식 용어 주요 변경 (2026-12)
 
@@ -74,8 +80,15 @@
 | Factory autonomy | **`autonomyLevel`** (off/low/medium/high) | `autonomyMode` |
 | Factory commands | **`permissionRules`** | allowed-commands 목록 |
 | Factory mode | **Spec Mode** | Specification Mode |
+| Roo Code | **서비스 종료**(2026-05-15, roomote.dev 전환) — 대안 Cline/ZooCode/Kilo | Roo Code 사용 |
+| Goose | **aaif-goose**(Linux Foundation AAIF) + **goose-docs.ai** | block/goose, block.github.io/goose |
+| Goose lead/worker | **subagents**(sub_recipes/summon) | lead/worker 모드(미문서화 폐기 추정) |
+| Amp | **Amp Inc.**(Sourcegraph 분사 2026-05) + **Handoff**(`/compact` 대체) | Sourcegraph Amp, `/compact`, 내장 Oracle(→플러그인) |
+| Trae | **TRAE Work**(구 SOLO), 단일 플랫폼 Agent+IDE window | SOLO Code/Builder/Coder 명칭 |
+| Junie | **Guidelines**(구 instructions), `.junie/AGENTS.md` 단독 모드 주의 | `.junie/guidelines.md`는 레거시 |
+| Kiro | **specs+steering+powers** 체계 유지 | — |
 
-## 3. 공통 수렴 표준 (34개 카테고리 교차 분석)
+## 3. 공통 수렴 표준 (40개 카테고리 교차 분석)
 
 - **AGENTS.md = 국제 표준 지침 파일** — Codex·Claude Code·Copilot·GitLab Duo·Grok Build·Devin·Obsidian Copilot·Linear agent guidance 전부 소비. Cap: Devin 16KiB/파일, Codex 32KiB 병합.
 - **SKILL.md = 재사용 워크플로 표준** — 전 도구 공통 포맷.
@@ -119,6 +132,12 @@
 | Canva | Brand Kit+Voice + 200단어 제한 | `canva-prompts` 스킬 |
 | Apple Intelligence | "Describe a change" + "not stated" 제약 | `apple-intelligence-prompts` 스킬 |
 | Factory Droid | `droid exec --auto` + `--mission` validation contract | `droid-prompts` 스킬 |
+| Cline | Memory Bank + rules/workflows 분리 | `cline-prompts` 스킬 |
+| Kiro | EARS + steering 3파일 + spec 파이프라인 | `kiro-prompts` 스킬 |
+| Trae | rules 베스트프랙티스 + spec/plan 산출물 | `trae-prompts` 스킬 |
+| Amp | `"do X"` + `/handoff` + "irrefutable proof" | `amp-prompts` 스킬 |
+| Junie | AGENTS.md Guidelines + Brave 모드 | `junie-prompts` 스킬 |
+| Goose | .goosehints + recipes YAML | `goose-prompts` 스킬 |
 
 ## 5. 용어 개선 규칙 (내부 표기 분리)
 
