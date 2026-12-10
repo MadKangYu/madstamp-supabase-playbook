@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-10 — 하루의 기록</title>
+<style>
+  body{font-family:-apple-system,'Pretendard',sans-serif;max-width:820px;margin:40px auto;padding:0 20px;color:#111;background:#F5F1E8;line-height:1.65}
+  h1{font-size:26px} h2{font-size:18px;margin-top:36px;color:#6E1F1F;border-bottom:2px solid #D7D0C8;padding-bottom:6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .card{background:#fff;border:1px solid #D7D0C8;border-radius:10px;padding:14px 16px}
+  .num{font-size:26px;font-weight:700;color:#6E1F1F}
+  .lbl{font-size:13px;color:#6B6761}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+  th,td{border:1px solid #D7D0C8;padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#F0EAE0}
+  code{background:#fff;padding:1px 5px;border-radius:4px;font-size:13px}
+  .ok{color:#1a7f37;font-weight:600}.warn{color:#9a6700;font-weight:600}.bad{color:#cf222e;font-weight:600}
+  .flow{font-family:ui-monospace,monospace;font-size:13px;background:#2b2620;color:#f5f1e8;padding:18px;border-radius:10px;white-space:pre;overflow-x:auto;line-height:1.7}
+  a{color:#6E1F1F}
+</style>
+</head>
+<body>
+<h1>2026-12-10 — 통합 점검 & Supabase 정리의 날</h1>
+<p>한 세션에서 계정 점검 → 플레이북 생성 → Slack MCP 복구 → Supabase 프로젝트 정리(월 $20 절감) → Builder Day 제출까지.</p>
+
+<div class="grid">
+  <div class="card"><div class="num">$20</div><div class="lbl">월 절감 (프로젝트 3→1)</div></div>
+  <div class="card"><div class="num">17/17</div><div class="lbl">Slack guard 테스트 통과</div></div>
+  <div class="card"><div class="num">177</div><div class="lbl">console 마이그레이션 = madstamp 프로젝트의 실체</div></div>
+  <div class="card"><div class="num">2</div><div class="lbl">Edge Function 소스 복구</div></div>
+</div>
+
+<h2>타임라인</h2>
+<table>
+<tr><th>시각</th><th>이벤트</th><th>결과</th></tr>
+<tr><td>~20:00</td><td>구독/계정 점검 (GitHub·Claude·Codex·Devin·Aside·Supabase)</td><td class="warn">Slack MCP 차단, xurl 부재 발견</td></tr>
+<tr><td>~20:20</td><td>Slack Enterprise Grid 오탐 수정</td><td class="ok">guard+server+test 커밋, MCP 읽기 라이브 확인</td></tr>
+<tr><td>~20:40</td><td>madstamp-supabase-playbook 생성</td><td class="ok">커밋·push</td></tr>
+<tr><td>~21:00</td><td>Supabase 공식 Agent Skills 설치 + 실사용 감사</td><td class="ok">스킬 2개 벤더링</td></tr>
+<tr><td>~21:10</td><td>유휴 프로젝트 조사 → 삭제 판정</td><td class="warn">pause 불가 확인(Pro), admin-state 실데이터 발견</td></tr>
+<tr><td>~21:20</td><td>admin-state → madstamp.admin_state 이전</td><td class="ok">13+3행·뷰 값 일치 검증</td></tr>
+<tr><td>~21:25</td><td>프로젝트 2개 삭제</td><td class="ok">madstamp 1개만 남음, $45→$25/월</td></tr>
+<tr><td>~21:35</td><td>Builder Day 서울 제출</td><td class="ok">public 전환 + GitHub Pages 공개 URL</td></tr>
+</table>
+
+<h2>비용 구조 — Before / After</h2>
+<div class="flow">BEFORE (~$45/월)                     AFTER ($25/월)
+┌─────────────────────┐            ┌─────────────────────┐
+│ madstamp      $0*   │            │ madstamp      $0*   │  ← Pro 크레딧 $10 포함
+│ review-resol. ~$10  │   삭제 →   │                     │
+│ admin-state   ~$10  │   이전→삭제 │  *Micro 컴퓨트 무료  │
+└─────────────────────┘            └─────────────────────┘
+ Pro 구독 $25/월 (조직 단위, 프로젝트 무관)</div>
+
+<h2>핵심 의사결정 트리</h2>
+<div class="flow">유휴 프로젝트 발견
+ ├─ 코드 참조 없음? ──YES──→ DB 직접 조회 (database/query API)
+ │    ├─ 유저 테이블 0     → DELETE (review-resolution)
+ │    └─ 실데이터 있음     → madstamp 비노출 스키마로 이전 후 DELETE (admin-state)
+ └─ Pro 조직 pause 불가 (API 400) → delete가 유일한 절감 수단</div>
+
+<h2>배운 것 (상세: <a href="https://github.com/MadKangYu/madstamp-supabase-playbook/blob/main/docs/05-lessons-2026-12-10.md">docs/05-lessons-2026-12-10.md</a>)</h2>
+<ul>
+  <li><b>"참조 없음" ≠ "비어있음"</b> — 삭제 전 반드시 information_schema로 실데이터 확인</li>
+  <li><b>Pro 조직 pause 불가</b> — 비용 절감은 delete뿐, 데이터 이중화가 선행 조건</li>
+  <li><b>비노출 스키마 패턴</b> — custom schema + revoke all = PostgREST 안전한 데이터 보관소</li>
+  <li><b>functions download --use-api</b> — 소스 없는 배포 함수 복구 정본 경로</li>
+  <li><b>GitHub Pages &gt; Vercel</b> — 해커톤 제출용 공개 URL은 SSO 보호 없는 Pages가 빠름</li>
+  <li><b>org-ready Slack 설치</b> — E… org ID를 wrong workspace로 오인하지 않도록 auth.teams.list grant 증명 사용</li>
+</ul>
+
+<p style="margin-top:36px;color:#6B6761;font-size:13px">MadStamp Supabase Playbook · <a href="./">← 홈</a> · <a href="https://github.com/MadKangYu/madstamp-supabase-playbook">GitHub</a></p>
+</body>
+</html>
