@@ -1,68 +1,92 @@
-# 07 — Agent Tool Authority Map (2026-12-11, 12 categories)
+# 07 — Agent Tool Authority Map (2026-12-11, final: 22 categories)
 
 도구 카테고리별 최고 권위자·실전 한계·챔피언 프롬프트·공식 용어 정리.
 공식 용어는 각 벤더 공식 문서 기준(2026-12). 구식/내부 용어는 분리 표기.
+원문 프롬프트는 `~/.agents/skills/<도구>-prompts/SKILL.md`에 설치됨.
 
 ## 1. 권위자 맵 — 누가 어디까지 하는가
 
 | 카테고리 | 최고 권위자 | 어디까지 하는가 | 챔피언 프롬프트/지침 |
 |---|---|---|---|
 | **Supabase** | Supabase 팀(창업자 Copplestone·Wilson) | 공식 Agent Skills로 제품 전체 표준화 | `supabase/agent-skills` + `supabase-postgres-best-practices` |
-| **Aside** | Garry Tan(YC CEO) 추천 + Seulki Kang·Seo·@yun_ja_dong | 로그인 세션 전체 = 백그라운드 직원(이관·분석·Routine) | 결과 1개 명령 + 맥락 선탑재 + 중단선 + `attachBrowserTab` |
-| **Devin** | Cognition(659 PRs/주 dogfooding) + EBANX(92% PR) + Ryan Carson(20-25 병렬) | Bot에 "결과 소유" 부여 → managed Devins fan-out, Automations | AGENTS.md + Skills (**Playbooks 폐기**) |
-| **Codex** | OpenAI Codex 팀(자체 코드 90%+) + Gergely Orosz | Harness engineering — 수작업 0줄 제품 출시, 4-8 병렬 에이전트 | **Goal/Context/Constraints/Done when** |
-| **Grok** (어시스턴트) | SpaceXSI 팀(Elon Musk·연구 리드들) | DeepSearch·Think·Expert·Fast 모드, Skills·Connectors·Automations | skills + automations (개인 권위자층 희박) |
-| **Grok Bot** | Lauren Tan(@poteto, SpaceXSI Principal) — pstack 60스킬·월 1,000-2,000 PR | 상시 클라우드 컴퓨터 에이전트, `/goal` `/loop` `/swarm` | "trust via verification skills, not better prompts" |
-| **Cursor → Grok Build** | Lauren Tan + Andrew Milich(리브랜딩 리드) | Agents Window 병렬 에이전트, Cloud Agents, Bugbot(150만+ PR 리뷰) | `.cursor/rules/*.mdc` globs + Plan mode + @mentions |
-| **GLM / Z.ai** | z.ai 공식 문서팀(개인 권위자 없음) | GLM Coding Plan → Claude Code/Codex drop-in, grunt work 위임 | Goal+Context+Constraints + 검증 조항 + staged prompting |
-| **GitHub** | Peli de Halleux(GitHub Next) — Agent Factory 100+ workflows | gh-aw: markdown→Actions 컴파일, Copilot cloud agent | awesome-copilot 175+ agents / gh-aw |
-| **GitLab** | Michael 'dnsmichi' Friedrich(Principal Dev Advocate) | Duo Agent Platform custom agents+flows, headless `duo run` | AGENTS.md + chat-rules.md + SKILL.md |
-| **Notion** | Ivan Zhao(CEO) + Cyril Allard(Pennylane 2,000 agents/day) + Thomas Frank | Custom Agents 트리거·핸드오프, Notion MCP, Agent APIs | "outcome not steps" + @mention 구체 페이지 + 분기 규칙 |
-| **Replit** | Amjad Masad(CEO) + Michele Catasta + Jason Lemkin(SaaStr, 75만 사용) | Agent 3 Max Autonomy 200분+ 무감독, 병렬 task 64개 | Plan 필드: Goal/Scope/Constraints/Trade-offs/Verification |
+| **Postgres** | Supabase 팀 | 규칙 40개 베스트 프랙티스 | 상동 |
+| **Aside** | Garry Tan(YC CEO) + Seulki Kang·Seo·@yun_ja_dong | 로그인 세션 전체 = 백그라운드 직원 | 결과 1개 + 맥락 선탑재 + 중단선 + `attachBrowserTab` |
+| **Devin** | Cognition(659 PRs/주) + EBANX(92% PR) + Ryan Carson(20-25 병렬) | Bot에 "결과 소유" → managed Devins fan-out | AGENTS.md + Skills (**Playbooks 폐기**) |
+| **Codex** | OpenAI Codex 팀(자체 코드 90%+) + Gergely Orosz | Harness engineering — 수작업 0줄 제품 출시 | **Goal/Context/Constraints/Done when** |
+| **Claude Code** | Anthropic 공식 + power user 팁 | CLAUDE.md 누적 학습, 검증 루프, subagent | 공식 Prompt Library 40+ verbatim |
+| **Grok** (어시스턴트) | SpaceXSI 팀 | DeepSearch·Think·Expert·Fast, Skills·Automations | skills + automations |
+| **Grok Bot** | Lauren Tan(@poteto) — pstack 60+스킬·월 1-2천 PR | 상시 클라우드 컴퓨터 에이전트 | "trust via verification skills, not better prompts" |
+| **Grok Build** (구 Cursor) | Lauren Tan + Andrew Milich | Agents Window 병렬 에이전트, Cloud Agents, Bugbot | `.cursor/rules/*.mdc` globs + Plan mode |
+| **GLM / Z.ai** | z.ai 공식 문서팀 | GLM Coding Plan → Claude Code/Codex drop-in | Goal+Context+Constraints + 검증 조항 |
+| **GitHub** | Peli de Halleux(GitHub Next) — Agent Factory 100+ | gh-aw: markdown→Actions 컴파일 | awesome-copilot 175+ agents / gh-aw |
+| **GitLab** | Michael 'dnsmichi' Friedrich | Duo Agent Platform custom agents+flows, `duo run` | AGENTS.md + chat-rules.md + SKILL.md |
+| **Notion** | Ivan Zhao + Cyril Allard(2,000 agents/day) + Thomas Frank | Custom Agents 트리거·핸드오프, Notion MCP | "outcome not steps" + @구체 페이지 + 분기 |
+| **Replit** | Amjad Masad + Michele Catasta + Jason Lemkin | Agent 3 Max Autonomy 200분+, 병렬 task 64 | Goal/Scope/Constraints/Trade-offs/Verification |
+| **Slack** | Slack 공식 + Adam Bertram | AI answer step 트리아지 자동화 | 출력 계약 6항목 + "Do not invent facts" |
+| **Linear** | Linear 공식(Karri Saarinen) | Linear Agent + Delegation + Automations(구 Loops) | 이슈 6섹션 템플릿(Outcome→Hand back) |
+| **Vercel/v0** | Esteban Suárez(v0) + Jude Gao + Lee Robinson | v0 prompt-to-app, Vercel Agent, agent-skills | 공식 v0 템플릿 + "AGENTS.md > skills" eval |
+| **Figma** | Figma 공식(Danton·Boyer) | Figma Make, Figma MCP, Code Connect | Task→Context→Design→Behaviors→Constraints |
+| **Hermes** | Nous Research 공식 | SOUL.md+AGENTS 체인+메모리 스냅샷 | "memory=what, skills=how" |
+| **Obsidian** | Steph Ango(CEO) + Nick Milo(LYT) | Copilot V4=에이전트 셸, obsidian-skills 58k★ | IDI 프레임워크 + 커맨드 변수 |
+| **Google/Gemini** | Google Workspace 공식 + Josh Woodward | Gems, Gemini Notebook(구 NotebookLM), Gemini CLI | **Persona+Task+Context+Format** + "Make this a power prompt" |
+| **ChatGPT** | OpenAI 공식 + Ethan Mollick | ChatGPT Work+cloud browser, Canvas, Projects | Goal/Context/Output/Boundaries + "intern" 패턴 |
+| **Perplexity** | Perplexity 공식 + Aravind Srinivas | Computer 에이전트, Comet, Deep Research, Projects | 6요소 브리프(goal·context·inputs·constraints·deliverable·approval) |
 
-## 2. 공식 용어 (2026-12, 벤더 문서 정본)
+## 2. 공식 용어 주요 변경 (2026-12)
 
-| 도구 | 공식 명칭 | 구식/내부 용어 (사용 금지) |
+| 도구 | 최신 공식 명칭 | 구식 (사용 금지) |
 |---|---|---|
-| Supabase | Project, Organization, Edge Function, Migration, RLS, `sb_publishable`/`sb_secret` | anon/service_role JWT (레거시) |
-| Aside | Task, Routine, Sub-profile, Ultrabrowse, Vault, Ask Aside, REPL, `attachBrowserTab` | openTab(작업 후 닫힘) |
-| Devin | Session, Devin Bot, Managed Devins, Automations, Scheduled Sessions, DeepWiki, Devin Review, ACU, Skills | **Playbooks(2026-10-24 폐기)**, Core/Team 요금제(폐기) |
-| Codex | Codex CLI, Codex Cloud, AGENTS.md, Skills, Plugins, exec sessions, worktrees, ambient intelligence, harness engineering | Codex Cloud (Legacy), GPT-5.x 명칭 |
-| Grok | Grok 4.7, Think/DeepSearch/Expert/Fast modes, Skills, Connectors, Automations, "The X Subscription" | Big Brain mode(미출시), SuperGrok(레거시) |
-| Grok Bot | Grok Bot(상시 클라우드 에이전트), Bots, primary Bot, routines | — |
-| Grok Build | **Grok Build**(구 Cursor 에디터), Agents Window, `grok` CLI(TUI), Plan/Ask/Agent 모드, Cloud Agents, Automations, Bugbot, Composer 2.5 | **Cursor**(2026-11-30 개명), cursor-agent, `.cursorrules`(레거시), @Cursor→@Build(12-07~) |
-| GLM | GLM Coding Plan, GLM-5.4/5.3, ZCode(ADE), credits, Claude Code·Codex 연동 | GLM-4.x, V1/V2 쿼터(폐기) |
-| GitHub | Copilot cloud agent, Copilot CLI, Copilot automations, Agentic Workflows(`gh aw`), GitHub AI Credits | coding agent(구명칭) |
-| GitLab | Duo Agent Platform, Agentic Chat, foundational/custom/external agents, flows, `duo` CLI, GitLab Credits | Duo Chat(구명칭) |
-| Notion | Notion Agent, Custom Agents, Notion Notetaker, Enterprise Search(Beta), Workers(Beta), Notion MCP(`mcp.notion.com/mcp`), Notion credits(Standard/Select) | notion_ai(내부 alias) |
-| Replit | Replit Agent/Agent 3, Max Autonomy, App Testing, Tasks, Free/Auto/Power/Max 모드, Connectors, Core/Pro/Enterprise | Starter 플랜(2026-11 신규 마감), Plan Mode 토글(deprecated→`/plan`) |
+| Cursor | **Grok Build** (2026-11-30 개명, SpaceXSI) | Cursor, cursor-agent, `.cursorrules` |
+| NotebookLM | **Gemini Notebook** (2026-07 개명) | NotebookLM |
+| Perplexity Spaces | **Projects** (2026-07 개명) | Spaces |
+| Perplexity Labs | **"Create files and apps"** (2026-02 개명) | Labs |
+| Linear Loops | **Automations** (2026년 말 개명) | Loops |
+| ChatGPT agent mode | **ChatGPT Work** + cloud browser | agent mode |
+| Custom GPTs | 생성 종료(2026-10-26) — 기존만 사용 가능 | 신규 GPT 제작 |
+| Devin Playbooks | **Skills** (2026-10-24 폐기) | Playbooks |
+| GitHub coding agent | **Copilot cloud agent** | coding agent |
+| Perplexity Sonar API | **Agent API** (2026-09-27 폐기) | sonar/sonar-pro |
+| Supabase API keys | `sb_publishable`/`sb_secret` | anon/service_role JWT |
+| Slack AI step | **AI answer step** / Generate AI response | — |
 
-## 3. 공통 수렴 표준
+## 3. 공통 수렴 표준 (22개 카테고리 교차 분석)
 
-- **AGENTS.md = 국제 표준 지침 파일** — Codex·Claude Code·Copilot·GitLab Duo·Grok Build·Devin 전부 소비. Cap: Devin 16KiB/파일, Codex 32KiB 병합.
-- **SKILL.md = 재사용 워크플로 표준** — 전 도구 공통 포맷(Grok Build·Codex·Claude·Devin 동일).
-- **Plan 모드 → 실행 모드** — Grok Build(Shift+Tab)·Codex·Claude Code 공통.
-- **"Give an outcome, not a task"** — Devin Bot·Aside Routine·Codex scheduled task·Notion Custom Agent 공통 철학.
-- **검증 스킬 > 프롬프트 품질** — Lauren Tan의 핵심: 좋은 프롬프트보다 검증 가능한 산출물이 병렬 에이전트의 신뢰를 만든다.
+- **AGENTS.md = 국제 표준 지침 파일** — Codex·Claude Code·Copilot·GitLab Duo·Grok Build·Devin·Obsidian Copilot·Linear agent guidance 전부 소비. Cap: Devin 16KiB/파일, Codex 32KiB 병합.
+- **SKILL.md = 재사용 워크플로 표준** — 전 도구 공통 포맷.
+- **Plan 모드 → 실행 모드** — Grok Build·Codex·Claude Code·Figma Make(`/plan`)·Replit(`/plan`) 공통.
+- **"Give an outcome, not a task"** — Devin Bot·Aside Routine·Codex scheduled·Notion Custom Agent·Linear Delegation 공통 철학.
+- **검증 스킬 > 프롬프트 품질** — Lauren Tan의 핵심 결론, OpenAI harness engineering과 동일.
+- **브리핑 공식의 수렴**: Persona/Goal + Task + Context + Constraints + Format + Boundaries(중단선) — Google·ChatGPT·Perplexity·Figma·Linear 전부 동일 구조로 수렴.
 
-## 4. 챔피언 프롬프트 공식 (도구별)
+## 4. 챔피언 프롬프트 공식 (도구별 요약)
 
-| 도구 | 공식 | 출처 |
+| 도구 | 공식 | 원문 위치 |
 |---|---|---|
-| Codex | **Goal / Context(@-mention) / Constraints / "Done when"** | OpenAI 공식 Best Practices |
-| Devin | What / How / Result 재진술 + Skills 절차형 | docs.devin.ai + 우리 AGENTS.md |
-| Aside | 목표 + 사이트/파일 + 출력 형식 + 중단 경계(Ask first) | docs.aside.com/help/tasks |
-| Notion Agent | outcome 우선 + @구체 페이지 + 분기 규칙 + 경계 | notion.com/help/custom-agents |
-| Replit | Goal/Scope/Constraints/Trade-offs/Verification (Plan 필드) | docs.replit.com/learn |
-| Grok Build | rules는 globs로 범위 한정, alwaysApply 최소, 구체>추상 | cursor.com/blog/agent-best-practices |
-| GLM | Goal+Context+Constraints + "기존 테스트 실행·변경 보고" 검증 조항 | docs.z.ai best-practice |
-| GitHub Copilot | `.github/copilot-instructions.md` + AGENTS.md(최인접 우선) | customization cheat sheet |
-| GitLab Duo | AGENTS.md + chat-rules.md + SKILL.md | docs.gitlab.com/duo_cli |
+| Codex | Goal/Context/Constraints/Done when | `codex-max-starter-prompt` 스킬 |
+| Claude Code | 공식 Prompt Library 40+ verbatim | `claude-code-prompt-library` 스킬 |
+| Devin | Outcome→Procedure→Specs→Advice→Forbidden→Required | `tool-playbooks` 스킬 |
+| Aside | 목표+사이트+출력형식+중단 경계 | `aside-prompt-standard` 스킬 |
+| Notion | outcome + @구체 페이지 + 분기 규칙 | `tool-playbooks` 스킬 |
+| Replit | Goal/Scope/Constraints/Trade-offs/Verification | `tool-playbooks` 스킬 |
+| Grok Build | rules globs 범위 한정, alwaysApply 최소 | `tool-playbooks` 스킬 |
+| GLM | Goal+Context+Constraints+검증 조항 | `tool-playbooks` 스킬 |
+| GitHub Copilot | copilot-instructions.md + AGENTS.md | awesome-copilot 스킬 |
+| GitLab Duo | AGENTS.md + chat-rules.md + SKILL.md | `tool-playbooks` 스킬 |
+| Slack | 출력 계약 + "Do not invent facts" | `slack-ai-prompts` 스킬 |
+| Linear | 이슈 6섹션(Outcome→Hand back) | `linear-agent-prompts` 스킬 |
+| Vercel/v0 | Build[표면].Used by[누가],in[언제],to[결과].Constraints | `vercel-v0-prompts` 스킬 |
+| Figma | Task→Context→Design→Behaviors→Constraints | `figma-make-prompts` 스킬 |
+| Hermes | memory=what, skills=how + SOUL/AGENTS 라우팅 | `hermes-prompts` 스킬 |
+| Obsidian | IDI + 커맨드 변수 `{activeNote}` `{[[Note]]}` | `obsidian-prompts` 스킬 |
+| Google/Gemini | Persona+Task+Context+Format | `google-gemini-prompts` 스킬 |
+| ChatGPT | Goal/Context/Output/Boundaries | `chatgpt-prompts` 스킬 |
+| Perplexity | 6요소 브리프(goal·context·inputs·constraints·deliverable·approval) | `perplexity-prompts` 스킬 |
 
 ## 5. 용어 개선 규칙 (내부 표기 분리)
 
-1. 공식 명칭 우선 — 위 표 우측 금지어 참조. 특히 **Cursor→Grok Build**, **Devin Playbooks→Skills**, **coding agent→Copilot cloud agent**.
-2. 내부 약어는 첫 등장 시 풀네임 (ACU, gh-aw, pstack, ADI 등).
-3. 버전 게이트 명시 — GitLab Agent Platform 18.8+, Duo CLI 19.2+, Notion MCP SSE 종료 2027-02-23 등 조건부 기능은 조건과 함께 표기.
-4. 인수·개명 전 명칭 링크 금지 — `cursor.com/docs/grok-bot` 같은 stale 링크 대신 docs.grok.com 정본.
-5. 우리 내부 용어(레인, 게이트, 4-gate 등)는 외부 문서에 노출하지 않고 내부 문서에서만 사용 — 국제 문서에는 공식 용어만.
+1. 공식 명칭 우선 — 위 금지어 참조. 특히 **Cursor→Grok Build**, **NotebookLM→Gemini Notebook**, **Spaces→Projects**, **Loops→Automations**, **Devin Playbooks→Skills**.
+2. 내부 약어는 첫 등장 시 풀네임 (ACU, gh-aw, pstack, ADI, IDI, LYT 등).
+3. 버전 게이트 명시 — GitLab 18.8+/19.2+, Notion MCP SSE 종료 2027-02-23, ChatGPT Work 클라우드 브라우저 Plus/Pro 전용 등.
+4. 인수·개명 전 명칭 링크 금지 — `cursor.com/docs` 같은 stale 링크 대신 docs.grok.com 정본.
+5. 우리 내부 용어(레인, 게이트, 4-gate 등)는 외부 문서에 노출 금지 — 국제 문서에는 공식 용어만.
+6. 2026년은 에이전트 용어 대이동의 해 — 분기 단위 재검증 필요. 문서 인용 시 "retrieved 2026-12-11" 표기 유지.
