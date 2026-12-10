@@ -1,4 +1,4 @@
-# 07 — Agent Tool Authority Map (2026-12-11, final: 28 categories)
+# 07 — Agent Tool Authority Map (2026-12-11, final: 33 categories)
 
 도구 카테고리별 최고 권위자·실전 한계·챔피언 프롬프트·공식 용어 정리.
 공식 용어는 각 벤더 공식 문서 기준(2026-12). 구식/내부 용어는 분리 표기.
@@ -37,6 +37,11 @@
 | **Aider** | Paul Gauthier(개발자 본인 개발) | 신규 코드 60~92%를 aider가 작성(blame 공개), 폴리글랫 리더보드 | CONVENTIONS.md + `/ask`→"go ahead" + `AI!` 코멘트 + architect/editor |
 | **OpenCode** | Dax Raad(리드)+Anomaly 팀, 커뮤니티 oh-my-opencode | ~8M MAU, build/plan+subagent, OpenCode Zen | AGENTS.md 계층 + Markdown 에이전트+permissions |
 | **Zed** | Zed 팀(Richard Feldman) | Parallel Agents, ACP 공동개발, Agent Panel | Agent Profiles JSON + Tool Permissions + 지침 first-match |
+| **Lovable** | Anton Osika·Fabian Hedin + Ambassadors | Daymaker(월 $110k), Nursa(앱 10+), McD Nordics 300매장 | 결과+CTA+미학 지정 + "Ask me any questions…" 마무리 |
+| **Bolt.new** | Eric Simons·Albert Pai(StackBlitz) | NetDoctor·Scratch Golf($3K SaaS 대체)·E.L.I(4주) | 기능 나열 + "don't touch X" + Enhance prompt |
+| **Raycast** | Thomas Mann·Petr Nikolaev | Browser Use, Screen Awareness, Dictate to AI, Skills/Projects | `{selection}`/`{clipboard}`/`{browser-tab}` 플레이스홀더 |
+| **Canva AI** | Perkins·Obrecht·Adams 창업 3인 | Cora 에이전트(캠페인·덱·사이트 통째 생성), 250M 유저 | Brand Kit+Voice 지정 + 200단어 제한 |
+| **Apple Intelligence** | Craig Federighi + Federico Viticci | Writing Tools, Use Model 4백엔드, Describe a Shortcut | "Describe a change" + 제약 조항("not stated") |
 
 ## 2. 공식 용어 주요 변경 (2026-12)
 
@@ -60,8 +65,12 @@
 | OpenCode V1 | **V2**: `agents`/`system`/`subagent`/`permissions[]` | `mode`, `subtask`, `prompt`, `maxSteps` |
 | Zed Assistant Panel | **Agent Panel**; Rules→**Skills+Instructions** | Assistant Panel, Reusable Rules |
 | Zed claude-code-acp | **Claude Agent** (ACP Registry) | claude-code-acp npm |
+| Lovable Agent mode | **Build mode**; Knowledge→**Instructions** | Agent mode, Knowledge |
+| Canva AI | **Cora** (에이전트형, 2026 하반기) | Canva AI(구 채팅) |
+| Apple Siri | **Siri AI (Beta)** (iOS 27+) | 구형 Siri 엔진 단독 |
+| Bolt agent picker | **Standard/Max agent** + Bolt Forge(Lite) | — |
 
-## 3. 공통 수렴 표준 (28개 카테고리 교차 분석)
+## 3. 공통 수렴 표준 (33개 카테고리 교차 분석)
 
 - **AGENTS.md = 국제 표준 지침 파일** — Codex·Claude Code·Copilot·GitLab Duo·Grok Build·Devin·Obsidian Copilot·Linear agent guidance 전부 소비. Cap: Devin 16KiB/파일, Codex 32KiB 병합.
 - **SKILL.md = 재사용 워크플로 표준** — 전 도구 공통 포맷.
@@ -99,6 +108,11 @@
 | Aider | CONVENTIONS.md + `/ask`→"go ahead" + `AI!` 코멘트 | `aider-prompts` 스킬 |
 | OpenCode | AGENTS.md 계층 + agents/*.md+permissions | `opencode-prompts` 스킬 |
 | Zed | Agent Profiles JSON + Tool Permissions | `zed-prompts` 스킬 |
+| Lovable | 결과+CTA+미학 + "Ask me any questions…" | `lovable-prompts` 스킬 |
+| Bolt.new | 기능 나열 + "don't touch X" + Enhance prompt | `bolt-prompts` 스킬 |
+| Raycast | `{selection}`/`{clipboard}`/`{browser-tab}` 플레이스홀더 | `raycast-prompts` 스킬 |
+| Canva | Brand Kit+Voice + 200단어 제한 | `canva-prompts` 스킬 |
+| Apple Intelligence | "Describe a change" + "not stated" 제약 | `apple-intelligence-prompts` 스킬 |
 
 ## 5. 용어 개선 규칙 (내부 표기 분리)
 
