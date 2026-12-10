@@ -1,4 +1,4 @@
-# 07 — Agent Tool Authority Map (2026-12-11, final: 33 categories)
+# 07 — Agent Tool Authority Map (2026-12-11, final: 34 categories)
 
 도구 카테고리별 최고 권위자·실전 한계·챔피언 프롬프트·공식 용어 정리.
 공식 용어는 각 벤더 공식 문서 기준(2026-12). 구식/내부 용어는 분리 표기.
@@ -42,6 +42,7 @@
 | **Raycast** | Thomas Mann·Petr Nikolaev | Browser Use, Screen Awareness, Dictate to AI, Skills/Projects | `{selection}`/`{clipboard}`/`{browser-tab}` 플레이스홀더 |
 | **Canva AI** | Perkins·Obrecht·Adams 창업 3인 | Cora 에이전트(캠페인·덱·사이트 통째 생성), 250M 유저 | Brand Kit+Voice 지정 + 200단어 제한 |
 | **Apple Intelligence** | Craig Federighi + Federico Viticci | Writing Tools, Use Model 4백엔드, Describe a Shortcut | "Describe a change" + 제약 조항("not stated") |
+| **Factory Droid** | Matan Grinberg·Eno Reyes + Oliver Zhang | Missions(orchestrator+validation contract+validators), Wipro 2-3개월 리프레시 | `droid exec --auto` + `--mission` + spec mode |
 
 ## 2. 공식 용어 주요 변경 (2026-12)
 
@@ -69,8 +70,12 @@
 | Canva AI | **Cora** (에이전트형, 2026 하반기) | Canva AI(구 채팅) |
 | Apple Siri | **Siri AI (Beta)** (iOS 27+) | 구형 Siri 엔진 단독 |
 | Bolt agent picker | **Standard/Max agent** + Bolt Forge(Lite) | — |
+| Factory docs | **docs.factory.com** | docs.factory.ai |
+| Factory autonomy | **`autonomyLevel`** (off/low/medium/high) | `autonomyMode` |
+| Factory commands | **`permissionRules`** | allowed-commands 목록 |
+| Factory mode | **Spec Mode** | Specification Mode |
 
-## 3. 공통 수렴 표준 (33개 카테고리 교차 분석)
+## 3. 공통 수렴 표준 (34개 카테고리 교차 분석)
 
 - **AGENTS.md = 국제 표준 지침 파일** — Codex·Claude Code·Copilot·GitLab Duo·Grok Build·Devin·Obsidian Copilot·Linear agent guidance 전부 소비. Cap: Devin 16KiB/파일, Codex 32KiB 병합.
 - **SKILL.md = 재사용 워크플로 표준** — 전 도구 공통 포맷.
@@ -113,6 +118,7 @@
 | Raycast | `{selection}`/`{clipboard}`/`{browser-tab}` 플레이스홀더 | `raycast-prompts` 스킬 |
 | Canva | Brand Kit+Voice + 200단어 제한 | `canva-prompts` 스킬 |
 | Apple Intelligence | "Describe a change" + "not stated" 제약 | `apple-intelligence-prompts` 스킬 |
+| Factory Droid | `droid exec --auto` + `--mission` validation contract | `droid-prompts` 스킬 |
 
 ## 5. 용어 개선 규칙 (내부 표기 분리)
 
