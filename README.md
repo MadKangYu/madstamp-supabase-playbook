@@ -4,16 +4,24 @@ Supabase 연동 방식을 한 곳에 구조화한 레퍼런스 프로젝트.
 계정: `team@madstamp.co.kr` (Supabase CLI 로그인됨, macOS 키체인 보관)
 조직: `Team-DJMJ-Brand-Madstamp` (`minjprnonbwngifrefor`)
 
-## Supabase 공식 Agent Skills (최우선 적용)
+## 공식 Agent Skills (최우선 적용)
 
-이 프로젝트에는 Supabase 공식 `supabase/agent-skills`를 설치했다
-(`.agents/skills/`, `npx skills add supabase/agent-skills --all`, lock: `skills-lock.json`).
-Supabase 작업 전 아래 스킬 지침을 따르고, 스킬이 없는 환경에서는 같은 규칙을 수동 적용한다.
+이 프로젝트에는 각 기술 카테고리 최고 권위자의 공식 스킬을 설치했다
+(`.agents/skills/`, `npx skills add`, lock: `skills-lock.json`).
+카테고리별 권위자 맵은 [docs/06-authority-map.md](docs/06-authority-map.md) 참조.
+스킬이 없는 환경에서는 같은 규칙을 수동 적용한다.
 
-| 스킬 | 적용 시점 |
-| --- | --- |
-| `supabase` | Supabase 관련 모든 작업 (DB/Auth/Edge/Realtime/Storage/CLI/MCP, 마이그레이션, 보안 감사, 디버깅) |
-| `supabase-postgres-best-practices` | Postgres에 저장되는 모든 것 — 테이블/컬럼/스키마/RLS/인덱스/함수/pg_cron/pgvector, 느린 쿼리·락·커넥션 진단 |
+| 카테고리 | 스킬 | 적용 시점 |
+| --- | --- | --- |
+| Supabase 전체 | `supabase` | Supabase 관련 모든 작업 (DB/Auth/Edge/Realtime/Storage/CLI/MCP, 마이그레이션, 보안 감사, 디버깅) |
+| Postgres | `supabase-postgres-best-practices` | Postgres에 저장되는 모든 것 — 테이블/RLS/인덱스/함수, 느린 쿼리·락·커넥션 진단 |
+| React/Next.js 성능 | `vercel-react-best-practices` | React/Next.js 코드 작성·리뷰·리팩토링 (규칙 40+) |
+| 컴포넌트 설계 | `vercel-composition-patterns` | boolean prop 확산, compound component, React 19 패턴 |
+| UI 컴포넌트 | `shadcn` | components.json 있는 프로젝트의 shadcn/ui 작업 (프로젝트 컨텍스트 자동 주입) |
+| 배포 | `deploy-to-vercel`, `vercel-cli-with-tokens`, `vercel-optimize` | Vercel 배포·토큰·비용/성능 최적화 |
+| 문서 품질 | `writing-guidelines`, `web-design-guidelines` | 문서/산문·UI 가이드라인 리뷰 |
+
+기타: `vercel-react-native-skills`, `vercel-react-view-transitions`, `migrate-radix-to-base` (shadcn 번들).
 
 핵심 규칙 (스킬에서 발췌, 전체는 `SKILL.md` 참조):
 
