@@ -8,7 +8,7 @@ Supabase CLI·PostgREST·Management API·로컬 레포 정적 분석으로 확�
 | --- | --- | --- | --- | --- | --- |
 | `madstamp` | `tgjhecbarvwqmjkuatqu` | Mumbai | 2026-01-26 | 아래 "실사용자" 참조 | ✅ 유일한 실사용 프로젝트 |
 | `madstamp-review-resolution` | `wjjcanygoteeiybmmscf` | 서울 | 2026-08-11 | 코드 참조 0, Edge Function 0, PostgREST 노출 0, **DB 유저 테이블 0개** | 🗑️ **삭제 완료 (2026-12-10, 사용자 승인)** — Management API DELETE 200 확인 |
-| `admin-account-state` | `trdyzgdafjrtdrxedxvo` | 서울 | 2026-10-09 | 코드 참조 0, Edge Function 0. **단, public 테이블 2개 + 실데이터 존재**: `admin_account_state` 13행(계정 2SV·복구 이메일/전화 메타데이터), `admin_org_setting` 3행 | ⚠️ **삭제 금지 — 실데이터 있음.** 용도 확인 후 유지 또는 madstamp 프로젝트로 이전 검토 |
+| `admin-account-state` | `trdyzgdafjrtdrxedxvo` | 서울 | 2026-10-09 | 코드 참조 0, Edge Function 0. **단, 실데이터 존재**: `admin_account_state` 13행, `admin_org_setting` 3행, `admin_summary` 뷰 | ✅ **madstamp로 이전 완료 (2026-12-10)** — `admin_state` 비노출 스키마, 행 수·뷰 요약값 일치 확인. 원본 프로젝트는 삭제 승인 대기 |
 
 `madstamp-review-resolution` 이름은 `ops/slack-bot/src/review-resolution.js`의
 `workspace_id` 문자열과 우연히 같지만, 해당 코드는 Supabase가 아니라 Slack 액션
@@ -66,5 +66,5 @@ Supabase CLI·PostgREST·Management API·로컬 레포 정적 분석으로 확�
 ## 권고 조치 (진행 상태)
 
 1. ~~`madstamp-review-resolution`~~ → **삭제 완료 2026-12-10** — 월 ~$10 절감, 잔여 프로젝트 2개
-2. `admin-account-state` (`trdyzg…`): `admin_account_state` 13행 + `admin_org_setting` 3행 실데이터 존재 → **유지**. madstamp 프로젝트로 스키마 이전 후 delete는 별도 검토
+2. ~~`admin-account-state` 데이터 이전~~ → **완료 2026-12-10**: `madstamp.admin_state` 스키마(비노출, 권한 회수)에 테이블 2개+뷰 이전, 13+3행 및 `admin_summary` 값 소스와 일치 확인. DDL은 `migrations/2026-12-10-admin-state-to-madstamp.sql`. **원본 프로젝트 삭제는 사용자 승인 대기** — 삭제 시 추가 ~$10/월 절감
 3. 신규 Supabase 작업은 `madstamp` 프로젝트 안의 스키마로 통합 — 프로젝트 수를 늘리지 않는다
