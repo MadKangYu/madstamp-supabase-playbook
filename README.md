@@ -4,6 +4,29 @@ Supabase 연동 방식을 한 곳에 구조화한 레퍼런스 프로젝트.
 계정: `team@madstamp.co.kr` (Supabase CLI 로그인됨, macOS 키체인 보관)
 조직: `Team-DJMJ-Brand-Madstamp` (`minjprnonbwngifrefor`)
 
+## Supabase 공식 Agent Skills (최우선 적용)
+
+이 프로젝트에는 Supabase 공식 `supabase/agent-skills`를 설치했다
+(`.agents/skills/`, `npx skills add supabase/agent-skills --all`, lock: `skills-lock.json`).
+Supabase 작업 전 아래 스킬 지침을 따르고, 스킬이 없는 환경에서는 같은 규칙을 수동 적용한다.
+
+| 스킬 | 적용 시점 |
+| --- | --- |
+| `supabase` | Supabase 관련 모든 작업 (DB/Auth/Edge/Realtime/Storage/CLI/MCP, 마이그레이션, 보안 감사, 디버깅) |
+| `supabase-postgres-best-practices` | Postgres에 저장되는 모든 것 — 테이블/컬럼/스키마/RLS/인덱스/함수/pg_cron/pgvector, 느린 쿼리·락·커넥션 진단 |
+
+핵심 규칙 (스킬에서 발췌, 전체는 `SKILL.md` 참조):
+
+1. **Docs-first**: 구현 전 `supabase.com/changelog.md`의 breaking-change와 해당 docs(`.md` 접미사로 fetch)를 확인한다. 학습 데이터에 의존하지 않는다.
+2. **검증 필수**: 구현 후 테스트 쿼리/스모크로 확인한다. 확인 없는 수정은 미완료.
+3. **2~3회 실패 시 재시도 중단**: 다른 방법·문서·로그를 먼저 본다.
+4. **스키마 변경 2경로 구분**: `supabase/schemas/`가 있으면 declarative(직접 SQL 편집 → 마이그레이션 생성). 없으면 imperative(`supabase migration new`로 파일 생성, `execute_sql`/`db query`로 반복 개발, 확정 시 `db pull`로 마이그레이션 생성). `apply_migration`을 로컬 스키마 반복 개발에 쓰지 않는다.
+5. **커밋 전 순서**: `supabase db advisors` → 보안 체크리스트 → `db pull <name> --local` → `migration list --local` 확인.
+6. **CLI는 항상 `--help`로 확인**, 버전을 추측하지 않는다 (`db query` ≥2.79.0, `db advisors` ≥2.81.3).
+7. **디버깅 시** Monitoring and Debugging 문서를 먼저 fetch하고 진단한다.
+8. **보안 함정**: `user_metadata`를 인가에 쓰지 않는다(`app_metadata` 사용), 뷰는 `security_invoker=true`, UPDATE엔 SELECT+USING+WITH CHECK 정책 필요, `auth.role()` deprecated → `TO authenticated` 절 사용, `SECURITY DEFINER` 남용 금지, service_role/secret key는 절대 공개 클라이언트에 두지 않는다, 스코프드 PAT 사용.
+9. **RLS**: 노출 스키마의 모든 테이블에 RLS. 정책은 실제 접근 모델에 맞게, 필터 컬럼에 인덱스, 함수는 `(select auth.uid())` 형태로 호출.
+
 ## 문서 지도
 
 | 문서 | 내용 |
