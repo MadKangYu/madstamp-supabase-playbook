@@ -1,4 +1,4 @@
-# 07 — Agent Tool Authority Map (2026-12-11, final: 22 categories)
+# 07 — Agent Tool Authority Map (2026-12-11, final: 28 categories)
 
 도구 카테고리별 최고 권위자·실전 한계·챔피언 프롬프트·공식 용어 정리.
 공식 용어는 각 벤더 공식 문서 기준(2026-12). 구식/내부 용어는 분리 표기.
@@ -31,6 +31,12 @@
 | **Google/Gemini** | Google Workspace 공식 + Josh Woodward | Gems, Gemini Notebook(구 NotebookLM), Gemini CLI | **Persona+Task+Context+Format** + "Make this a power prompt" |
 | **ChatGPT** | OpenAI 공식 + Ethan Mollick | ChatGPT Work+cloud browser, Canvas, Projects | Goal/Context/Output/Boundaries + "intern" 패턴 |
 | **Perplexity** | Perplexity 공식 + Aravind Srinivas | Computer 에이전트, Comet, Deep Research, Projects | 6요소 브리프(goal·context·inputs·constraints·deliverable·approval) |
+| **Warp** | Zach Lloyd(창업자) | 일 ~200만 에이전트, 주 ~1억 라인, diff 수용률 97%+; Factories(foreman+gates) | `{{argument}}` 저장 프롬프트 + Warp Drive 참조 |
+| **Devin Desktop** (구 Windsurf) | Jeff Wang + Scott Wu(Cognition) | Agent Command Center Kanban, Devin Local, Spaces, ACP | "queue agents, unblock stuck ones" + pin the anchors |
+| **Augment Code** | Guy Gur-Ari(공동창업) + 문서팀 | SWE-bench Pro 51.8% 1위(Context Engine), Remote Agents, Cosmos Experts | `auggie "..."` + Tasklist + `--enhance-prompt` |
+| **Aider** | Paul Gauthier(개발자 본인 개발) | 신규 코드 60~92%를 aider가 작성(blame 공개), 폴리글랫 리더보드 | CONVENTIONS.md + `/ask`→"go ahead" + `AI!` 코멘트 + architect/editor |
+| **OpenCode** | Dax Raad(리드)+Anomaly 팀, 커뮤니티 oh-my-opencode | ~8M MAU, build/plan+subagent, OpenCode Zen | AGENTS.md 계층 + Markdown 에이전트+permissions |
+| **Zed** | Zed 팀(Richard Feldman) | Parallel Agents, ACP 공동개발, Agent Panel | Agent Profiles JSON + Tool Permissions + 지침 first-match |
 
 ## 2. 공식 용어 주요 변경 (2026-12)
 
@@ -48,8 +54,14 @@
 | Perplexity Sonar API | **Agent API** (2026-09-27 폐기) | sonar/sonar-pro |
 | Supabase API keys | `sb_publishable`/`sb_secret` | anon/service_role JWT |
 | Slack AI step | **AI answer step** / Generate AI response | — |
+| Windsurf IDE | **Devin Desktop** (2026-06-02, Cognition) | Windsurf(IDE), Cascade(로컬 에이전트) |
+| warp-cli | **`oz` (Oz CLI)** — legacy | warp-cli |
+| Augment personas | **custom agents** (Auggie 1.x) | personas, `/persona` |
+| OpenCode V1 | **V2**: `agents`/`system`/`subagent`/`permissions[]` | `mode`, `subtask`, `prompt`, `maxSteps` |
+| Zed Assistant Panel | **Agent Panel**; Rules→**Skills+Instructions** | Assistant Panel, Reusable Rules |
+| Zed claude-code-acp | **Claude Agent** (ACP Registry) | claude-code-acp npm |
 
-## 3. 공통 수렴 표준 (22개 카테고리 교차 분석)
+## 3. 공통 수렴 표준 (28개 카테고리 교차 분석)
 
 - **AGENTS.md = 국제 표준 지침 파일** — Codex·Claude Code·Copilot·GitLab Duo·Grok Build·Devin·Obsidian Copilot·Linear agent guidance 전부 소비. Cap: Devin 16KiB/파일, Codex 32KiB 병합.
 - **SKILL.md = 재사용 워크플로 표준** — 전 도구 공통 포맷.
@@ -81,6 +93,12 @@
 | Google/Gemini | Persona+Task+Context+Format | `google-gemini-prompts` 스킬 |
 | ChatGPT | Goal/Context/Output/Boundaries | `chatgpt-prompts` 스킬 |
 | Perplexity | 6요소 브리프(goal·context·inputs·constraints·deliverable·approval) | `perplexity-prompts` 스킬 |
+| Warp | `{{argument}}` 플레이스홀더 + 저장 프롬프트 재사용 | `warp-prompts` 스킬 |
+| Devin Desktop | outcome 부여 + pin the anchors(파일명시) | `windsurf-devin-desktop-prompts` 스킬 |
+| Augment | `auggie` 자연어 + `--enhance-prompt` + Tasklist | `windsurf-devin-desktop-prompts` 참조(미설치) |
+| Aider | CONVENTIONS.md + `/ask`→"go ahead" + `AI!` 코멘트 | `aider-prompts` 스킬 |
+| OpenCode | AGENTS.md 계층 + agents/*.md+permissions | `opencode-prompts` 스킬 |
+| Zed | Agent Profiles JSON + Tool Permissions | `zed-prompts` 스킬 |
 
 ## 5. 용어 개선 규칙 (내부 표기 분리)
 
