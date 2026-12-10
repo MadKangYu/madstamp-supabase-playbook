@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MadStamp Supabase Playbook</title>
+<style>
+  body{font-family:-apple-system,'Pretendard',sans-serif;max-width:760px;margin:48px auto;padding:0 20px;color:#111;background:#F5F1E8;line-height:1.7}
+  h1{font-size:28px} h2{font-size:19px;margin-top:32px;color:#6E1F1F}
+  code{background:#fff;padding:2px 6px;border-radius:4px;font-size:14px}
+  a{color:#6E1F1F}
+  .card{background:#fff;border:1px solid #D7D0C8;border-radius:10px;padding:16px 20px;margin:12px 0}
+  .tag{display:inline-block;background:#6E1F1F;color:#fff;font-size:12px;padding:2px 8px;border-radius:10px;margin-right:6px}
+  ul{padding-left:20px} li{margin:6px 0}
+</style>
+</head>
+<body>
+<h1>MadStamp Supabase Playbook</h1>
+<p>Supabase 연동 방식을 구조화한 오픈 레퍼런스 — 계정/프로젝트 인벤토리, 6축 연동 지도, 보안 규칙, 실사용 감사, 그리고 <strong>Supabase 공식 Agent Skills</strong> 내장.</p>
+
+<h2>문서</h2>
+<div class="card"><span class="tag">README</span><a href="https://github.com/MadKangYu/madstamp-supabase-playbook/blob/main/README.md">연동 방식 한눈에 보기 + 공식 스킬 핵심 규칙 9개</a></div>
+<div class="card"><span class="tag">01</span><a href="https://github.com/MadKangYu/madstamp-supabase-playbook/blob/main/docs/01-account-and-projects.md">계정·조직·프로젝트 인벤토리, CLI 사용법</a></div>
+<div class="card"><span class="tag">02</span><a href="https://github.com/MadKangYu/madstamp-supabase-playbook/blob/main/docs/02-integration-methods.md">연동 방식 전체 지도 (MECE) + 방식별 코드/보안 규칙</a></div>
+<div class="card"><span class="tag">03</span><a href="https://github.com/MadKangYu/madstamp-supabase-playbook/blob/main/docs/03-security-rules.md">service role, RLS, 고객 데이터 취급 규칙</a></div>
+<div class="card"><span class="tag">04</span><a href="https://github.com/MadKangYu/madstamp-supabase-playbook/blob/main/docs/04-live-usage-audit.md">실사용 감사 — 프로젝트 3→1 정리, 월 $20 절감 사례</a></div>
+
+<h2>Agent Skills (공식 supabase/agent-skills)</h2>
+<div class="card"><code>supabase</code> — DB/Auth/Edge/Realtime/Storage/CLI/MCP 전체 작업 지침</div>
+<div class="card"><code>supabase-postgres-best-practices</code> — Postgres 규칙 40개 레퍼런스 (쿼리·RLS·인덱스·락·모니터링)</div>
+<p>설치: <code>npx skills add supabase/agent-skills</code> — 이 레포의 <code>.agents/skills/</code>에 벤더링됨.</p>
+
+<h2>Examples</h2>
+<ul>
+  <li><a href="https://github.com/MadKangYu/madstamp-supabase-playbook/tree/main/examples">examples/</a> — client.ts, REST, Edge Function, MCP config 등 8개 최소 예제</li>
+  <li><a href="https://github.com/MadKangYu/madstamp-supabase-playbook/tree/main/edge-functions">edge-functions/</a> — 운영 중인 Edge Function 소스 복구본</li>
+  <li><a href="https://github.com/MadKangYu/madstamp-supabase-playbook/tree/main/migrations">migrations/</a> — 스키마 이전 DDL 기록</li>
+</ul>
+
+<p style="margin-top:40px;color:#6B6761;font-size:13px">Built with Supabase · MadStamp · 2026-12-10</p>
+</body>
+</html>
