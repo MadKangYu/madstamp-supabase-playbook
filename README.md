@@ -34,6 +34,7 @@ Supabase 작업 전 아래 스킬 지침을 따르고, 스킬이 없는 환경�
 | [docs/01-account-and-projects.md](docs/01-account-and-projects.md) | 계정, 조직, 기존 프로젝트 인벤토리, CLI 사용법 |
 | [docs/02-integration-methods.md](docs/02-integration-methods.md) | 연동 방식 전체 지도 (MECE) + 각 방식별 코드/보안 규칙 |
 | [docs/03-security-rules.md](docs/03-security-rules.md) | service role, RLS, 고객 데이터 취급 규칙 |
+| [docs/04-live-usage-audit.md](docs/04-live-usage-audit.md) | 실사용 감사: madstamp 프로젝트가 유일 실사용, 유휴 2개 비용 절감 권고 |
 | [examples/](examples/) | 방식별 최소 동작 예제 |
 
 ## 연동 방식 한눈에 보기
